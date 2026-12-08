@@ -2,10 +2,12 @@
 // Protocol: one JSON candle line in (ETH/SOL/RAY quoted in pBTC), one JSON
 // decision line out: hold | buy pct | sell pct (pct whole, 20..100).
 // Deterministic, no network, no dependencies. Node >= 22.18 runs this as-is.
+// Revision note: parameters below were sensitivity-tested on the kit's
+// practice window; looser entry thresholds lost to fees, tighter ones sat out.
 
 import { createInterface } from "node:readline";
 
-const FEE = 0.003;
+const FEE = 0.003; // 0.3% per side, charged by the harness on every fill
 
 // Strategy parameters (15-minute candles, 288 steps = 72h).
 const EMA_FAST = 8; // 2h
