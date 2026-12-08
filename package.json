@@ -1,0 +1,1 @@
+{"description":"Conservative EMA-trend rotation bot for the make.fun BTC Ledger bounty","engines":{"node":">=22.18"},"license":"MIT","name":"btc-ledger","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
